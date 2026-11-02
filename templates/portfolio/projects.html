@@ -1,0 +1,66 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Projects Archive — {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/projects.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="projects-hero">
+  <div class="container">
+    <div class="projects-hero__top">
+      <span class="eyebrow">Project Archive</span>
+      {% if projects %}
+      <span class="projects-count-pill">
+        {{ projects|length }} {% if projects|length == 1 %}Published Project{% else %}Published Projects{% endif %}
+      </span>
+      {% endif %}
+    </div>
+    <h1 class="display-title" style="margin-bottom: var(--space-4);">Software builds &amp; technical case studies.</h1>
+    <p class="lead-text">
+      A curated collection of software engineering projects, backend systems, and web applications built with real-world architecture.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if projects %}
+    <div class="filter-toolbar" id="projectFilterToolbar" aria-label="Filter projects by technology">
+      <div class="filter-pills" id="projectFilterPills">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Projects</button>
+      </div>
+      <span class="mono-meta" id="projectFilterStatus">Showing all {{ projects|length }} projects</span>
+    </div>
+
+    <div class="projects-archive-grid" id="projectsGrid">
+      {% for project in projects %}
+        {% include "portfolio/includes/project_card.html" with project=project is_spotlight=False %}
+      {% endfor %}
+    </div>
+
+    <div class="empty-state" id="filterEmptyState" hidden>
+      <p class="mono-meta" style="margin-bottom: var(--space-2);">// NO MATCHING PROJECTS</p>
+      <p class="lead-text" style="margin-inline: auto; margin-bottom: var(--space-4);">
+        No projects match the selected technology filter.
+      </p>
+      <button type="button" class="btn btn--secondary btn--sm" id="resetFilterBtn">Reset Filter</button>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p class="mono-meta" style="margin-bottom: var(--space-2);">// ARCHIVE EMPTY</p>
+      <h2 class="subsection-title" style="margin-bottom: var(--space-3);">No published projects yet</h2>
+      <p class="lead-text" style="margin-inline: auto;">
+        Projects marked as published in the Django administration panel will automatically appear here.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'js/pages/projects.js' %}"></script>
+{% endblock %}

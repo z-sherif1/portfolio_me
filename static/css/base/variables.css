@@ -1,0 +1,118 @@
+/* ==========================================================================
+   DESIGN TOKENS — Technical Editorial Atelier
+   ========================================================================== */
+:root {
+  /* Surface Palette — Warm Ivory & Architectural Stone */
+  --bg-primary: #FAF8F5;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F2EFE9;
+  --bg-muted: #EAE5DC;
+  --bg-dark: #0F141C;
+  --bg-dark-elevated: #171E2B;
+  --bg-glass: rgba(250, 248, 245, 0.86);
+
+  /* Typography Colors */
+  --text-primary: #111625;
+  --text-secondary: #434B5E;
+  --text-muted: #6E778C;
+  --text-on-dark: #F5F7FA;
+  --text-on-dark-muted: #9BA3B8;
+
+  /* Brand & Accent Colors */
+  --accent-primary: #2554E8;
+  --accent-primary-hover: #1B42C4;
+  --accent-secondary: #6E56CF;
+  --accent-soft: rgba(37, 84, 232, 0.08);
+  --accent-lavender-soft: rgba(110, 86, 207, 0.1);
+
+  /* Semantic Status Colors */
+  --status-success: #15803D;
+  --status-success-bg: #DCFCE7;
+  --status-error: #B91C1C;
+  --status-error-bg: #FEE2E2;
+
+  /* Borders & Hairlines */
+  --border-subtle: #E5E0D6;
+  --border-strong: #CCC5B7;
+  --border-dark: rgba(255, 255, 255, 0.12);
+
+  /* Font Families */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.4rem, 2.2vw, 1.75rem);
+  --text-3xl: clamp(1.85rem, 3.2vw, 2.5rem);
+  --text-4xl: clamp(2.35rem, 4.6vw, 3.6rem);
+
+  /* Spacing System */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --section-py: clamp(4.5rem, 8vw, 7.25rem);
+
+  /* Layout Metrics */
+  --container-max: 1200px;
+  --container-narrow: 860px;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --navbar-height: 4.5rem;
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(17, 22, 37, 0.04);
+  --shadow-sm: 0 4px 12px -2px rgba(17, 22, 37, 0.06), 0 2px 4px -2px rgba(17, 22, 37, 0.04);
+  --shadow-md: 0 12px 28px -6px rgba(17, 22, 37, 0.08), 0 4px 10px -3px rgba(17, 22, 37, 0.04);
+  --shadow-lg: 0 24px 48px -12px rgba(17, 22, 37, 0.13);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-base: 280ms var(--ease-out);
+  --transition-slow: 480ms var(--ease-out);
+}
+
+/* Consistent Dark Theme Support */
+[data-theme="dark"] {
+  --bg-primary: #0D1117;
+  --bg-elevated: #151B24;
+  --bg-subtle: #1B2330;
+  --bg-muted: #232D3D;
+  --bg-glass: rgba(13, 17, 23, 0.86);
+
+  --text-primary: #F3F5F8;
+  --text-secondary: #B4BDCE;
+  --text-muted: #7E899F;
+
+  --accent-primary: #527BFF;
+  --accent-primary-hover: #6E90FF;
+  --accent-secondary: #9E8CFC;
+  --accent-soft: rgba(82, 123, 255, 0.14);
+  --accent-lavender-soft: rgba(158, 140, 252, 0.14);
+
+  --border-subtle: #242E3E;
+  --border-strong: #36445B;
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.6);
+}

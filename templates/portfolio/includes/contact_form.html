@@ -1,0 +1,69 @@
+<form method="post" action="{% url 'contact' %}" class="contact-form" novalidate>
+  {% csrf_token %}
+
+  {% if form and form.non_field_errors %}
+  <div class="alert alert--error" role="alert">
+    {{ form.non_field_errors }}
+  </div>
+  {% endif %}
+
+  <div class="form-row--split">
+    <div class="form-group {% if form.name.errors %}has-error{% endif %}">
+      <label for="{{ form.name.id_for_label|default:'id_name' }}" class="form-label">Your Name *</label>
+      {% if form.name %}
+        {{ form.name }}
+        {% if form.name.errors %}
+          <div class="form-error-list">{{ form.name.errors }}</div>
+        {% endif %}
+      {% else %}
+        <input type="text" name="name" id="id_name" class="form-control" required placeholder="Ada Lovelace">
+      {% endif %}
+    </div>
+
+    <div class="form-group {% if form.email.errors %}has-error{% endif %}">
+      <label for="{{ form.email.id_for_label|default:'id_email' }}" class="form-label">Email Address *</label>
+      {% if form.email %}
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div class="form-error-list">{{ form.email.errors }}</div>
+        {% endif %}
+      {% else %}
+        <input type="email" name="email" id="id_email" class="form-control" required placeholder="you@example.com">
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="form-group {% if form.subject.errors %}has-error{% endif %}">
+    <label for="{{ form.subject.id_for_label|default:'id_subject' }}" class="form-label">Subject *</label>
+    {% if form.subject %}
+      {{ form.subject }}
+      {% if form.subject.errors %}
+        <div class="form-error-list">{{ form.subject.errors }}</div>
+      {% endif %}
+    {% else %}
+      <input type="text" name="subject" id="id_subject" class="form-control" required placeholder="Software Engineering Internship Inquiry">
+    {% endif %}
+  </div>
+
+  <div class="form-group {% if form.message.errors %}has-error{% endif %}">
+    <label for="{{ form.message.id_for_label|default:'id_message' }}" class="form-label">Message *</label>
+    {% if form.message %}
+      {{ form.message }}
+      {% if form.message.errors %}
+        <div class="form-error-list">{{ form.message.errors }}</div>
+      {% endif %}
+    {% else %}
+      <textarea name="message" id="id_message" class="form-control" rows="5" required placeholder="Tell me about the role, team, or project..."></textarea>
+    {% endif %}
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn--primary">
+      <span>Send Message</span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+</form>

@@ -1,0 +1,36 @@
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header section-header--split reveal">
+      <div>
+        <span class="eyebrow">03 // Selected Works</span>
+        <h2 class="section-title" style="margin-top: var(--space-3);">
+          Featured engineering projects.
+        </h2>
+      </div>
+      <div class="section-header__actions">
+        <a href="{% url 'projects' %}" class="btn btn--secondary">
+          <span>View All Projects</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    {% if projects %}
+    <div class="featured-projects-grid">
+      {% for project in projects %}
+        {% if project.published %}
+          {% include "portfolio/includes/project_card.html" with project=project is_spotlight=forloop.first %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="skill-group reveal" style="text-align: center; padding: var(--space-12);">
+      <p class="mono-meta" style="margin-bottom: var(--space-2);">// NO FEATURED PROJECTS YET</p>
+      <p class="lead-text" style="margin-inline: auto;">Published featured projects added in the Django admin will appear here.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,76 @@
+<article
+  class="project-card {% if is_spotlight %}project-card--spotlight{% endif %} reveal"
+  data-technologies="{{ project.technologies|default:''|lower }}"
+>
+  <a href="{% url 'project_detail' project.slug %}" class="project-card__media" aria-label="View case study for {{ project.title }}">
+    {% if project.thumbnail %}
+      <img
+        src="{{ project.thumbnail.url }}"
+        alt="{{ project.title }} screenshot"
+        loading="lazy"
+      >
+    {% else %}
+      <div class="project-card__placeholder">
+        <span>// {{ project.title|upper }}</span>
+        <span>PROJECT ARCHITECTURE</span>
+      </div>
+    {% endif %}
+  </a>
+
+  <div class="project-card__body">
+    <div>
+      <div class="project-card__header" style="margin-bottom: var(--space-3);">
+        <h3 class="project-card__title">
+          <a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a>
+        </h3>
+        {% if project.featured %}
+        <span class="badge-featured">Featured</span>
+        {% endif %}
+      </div>
+
+      <p class="project-card__summary">
+        {{ project.short_description|default:project.description|truncatewords:28 }}
+      </p>
+    </div>
+
+    <div>
+      {% if project.technologies %}
+      <div class="tag-list" data-tech-raw="{{ project.technologies }}" style="margin-bottom: var(--space-4);">
+        <span class="tech-tag">{{ project.technologies }}</span>
+      </div>
+      {% endif %}
+
+      <div class="project-card__footer">
+        <a href="{% url 'project_detail' project.slug %}" class="link-arrow">
+          <span>Read Case Study</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <div class="project-card__links">
+          {% if project.github_url %}
+          <a href="{{ project.github_url }}" class="project-card__icon-link" target="_blank" rel="noopener noreferrer" aria-label="{{ project.title }} GitHub repository">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            <span>Source</span>
+          </a>
+          {% endif %}
+
+          {% if project.live_demo_url %}
+          <a href="{{ project.live_demo_url }}" class="project-card__icon-link" target="_blank" rel="noopener noreferrer" aria-label="{{ project.title }} Live Demo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Live Demo</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

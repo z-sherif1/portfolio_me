@@ -1,0 +1,67 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+{% endblock %}
+
+{% block content %}
+  {% include "portfolio/includes/hero.html" %}
+  {% include "portfolio/includes/about.html" %}
+  {% include "portfolio/includes/skills.html" %}
+  {% include "portfolio/includes/featured_projects.html" %}
+  {% include "portfolio/includes/education.html" %}
+  {% include "portfolio/includes/experience.html" %}
+  {% include "portfolio/includes/certificates.html" %}
+
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-split reveal">
+        <div>
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="section-title" style="margin-top: var(--space-3); margin-bottom: var(--space-4);">
+            Open for software engineering internships &amp; collaborations.
+          </h2>
+          <p class="lead-text" style="margin-bottom: var(--space-8);">
+            Have an internship opportunity, engineering question, or project in mind? Send a message directly or reach out via email.
+          </p>
+
+          <dl class="about-meta-list">
+            {% if profile and profile.email %}
+            <div class="about-meta-item">
+              <dt>Email</dt>
+              <dd><a href="mailto:{{ profile.email }}" class="link-arrow">{{ profile.email }}</a></dd>
+            </div>
+            {% endif %}
+            {% if profile and profile.location %}
+            <div class="about-meta-item">
+              <dt>Location</dt>
+              <dd>{{ profile.location }}</dd>
+            </div>
+            {% endif %}
+            {% if profile and profile.github_url %}
+            <div class="about-meta-item">
+              <dt>GitHub</dt>
+              <dd><a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="link-arrow">View Repositories</a></dd>
+            </div>
+            {% endif %}
+            {% if profile and profile.linkedin_url %}
+            <div class="about-meta-item">
+              <dt>LinkedIn</dt>
+              <dd><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="link-arrow">Connect on LinkedIn</a></dd>
+            </div>
+            {% endif %}
+          </dl>
+        </div>
+
+        <div class="contact-card-panel">
+          {% include "portfolio/includes/contact_form.html" %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'js/pages/home.js' %}"></script>
+{% endblock %}

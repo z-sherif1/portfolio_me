@@ -1,0 +1,14 @@
+/* ==========================================================================
+   MASTER STYLESHEET ENTRYPOINT — static/css/style.css
+   ========================================================================== */
+@import url("./base/reset.css");
+@import url("./base/variables.css");
+@import url("./base/typography.css");
+@import url("./base/layout.css");
+
+@import url("./components/buttons.css");
+@import url("./components/navbar.css");
+@import url("./components/forms.css");
+@import url("./components/cards.css");
+@import url("./components/badges.css");
+@import url("./components/footer.css");

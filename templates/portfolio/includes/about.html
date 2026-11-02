@@ -1,0 +1,43 @@
+{% if profile and profile.about %}
+<section id="about" class="section">
+  <div class="container about-editorial reveal">
+    <div class="about-aside">
+      <div>
+        <span class="eyebrow">01 // Profile &amp; Background</span>
+        <h2 class="section-title" style="margin-top: var(--space-3);">
+          Engineering mindset &amp; academic foundation.
+        </h2>
+      </div>
+
+      <dl class="about-meta-list">
+        {% if profile.professional_title or profile.title %}
+        <div class="about-meta-item">
+          <dt>Focus</dt>
+          <dd>{{ profile.professional_title|default:profile.title }}</dd>
+        </div>
+        {% endif %}
+        {% if profile.location %}
+        <div class="about-meta-item">
+          <dt>Location</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        {% endif %}
+        <div class="about-meta-item">
+          <dt>Status</dt>
+          <dd>
+            {% if profile.availability_for_work or profile.available_for_work %}
+              Open to Opportunities
+            {% else %}
+              Focused on Current Studies
+            {% endif %}
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="prose">
+      {{ profile.about|linebreaks }}
+    </div>
+  </div>
+</section>
+{% endif %}

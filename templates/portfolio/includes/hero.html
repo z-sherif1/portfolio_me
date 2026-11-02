@@ -1,0 +1,109 @@
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div class="hero__content reveal">
+      <div class="hero__meta-row">
+        {% if profile %}
+          {% if profile.availability_for_work or profile.available_for_work %}
+          <span class="status-badge">
+            <span class="status-badge__dot" aria-hidden="true"></span>
+            <span>Available for Internships &amp; Opportunities</span>
+          </span>
+          {% endif %}
+          {% if profile.location %}
+          <span class="mono-meta">// {{ profile.location }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {% if profile and profile.professional_title or profile.title %}
+      <p class="hero__role">{{ profile.professional_title|default:profile.title }}</p>
+      {% endif %}
+
+      <h1 class="display-title hero__title">
+        {% if profile and profile.name %}
+          {{ profile.name }}
+        {% else %}
+          Software Engineering Portfolio
+        {% endif %}
+      </h1>
+
+      {% if profile and profile.tagline %}
+      <p class="hero__tagline">{{ profile.tagline }}</p>
+      {% endif %}
+
+      <div class="hero__cta-group">
+        <a href="#contact" class="btn btn--primary">
+          <span>Get in Touch</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <a href="{% url 'projects' %}" class="btn btn--secondary">
+          <span>Explore Projects</span>
+        </a>
+
+        {% if profile and profile.resume %}
+        <a href="{{ profile.resume.url }}" class="btn btn--ghost" target="_blank" rel="noopener noreferrer" download>
+          <span>Download Resume</span>
+        </a>
+        {% endif %}
+      </div>
+
+      <div class="hero__socials">
+        {% if profile and profile.github_url %}
+        <a href="{{ profile.github_url }}" class="hero__social-link" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        {% endif %}
+
+        {% if profile and profile.linkedin_url %}
+        <a href="{{ profile.linkedin_url }}" class="hero__social-link" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        {% endif %}
+
+        {% if profile and profile.email %}
+        <a href="mailto:{{ profile.email }}" class="hero__social-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>{{ profile.email }}</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero__portrait-frame reveal">
+      <div class="hero__portrait-card">
+        {% if profile and profile.profile_image %}
+          <img
+            src="{{ profile.profile_image.url }}"
+            alt="{{ profile.name }}"
+            class="hero__portrait-img"
+            loading="eager"
+          >
+        {% else %}
+          <div class="hero__portrait-monogram" role="img" aria-label="{{ profile.name|default:'Developer' }}">
+            <span>{% if profile and profile.name %}{{ profile.name|slice:":2"|upper }}{% else %}CS{% endif %}</span>
+            <small class="mono-meta">SOFTWARE ENGINEERING</small>
+          </div>
+        {% endif %}
+        <div class="hero__portrait-caption">
+          <span>{% if profile and profile.name %}{{ profile.name }}{% else %}Portfolio{% endif %}</span>
+          <span>{% if profile and profile.updated_date %}{{ profile.updated_date|date:"Y" }}{% elif profile and profile.updated_at %}{{ profile.updated_at|date:"Y" }}{% endif %}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+/* ==========================================================================
+   STANDALONE CONTACT PAGE
+   ========================================================================== */
+.contact-page-hero {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+}
+
+@media (min-width: 880px) {
+  .contact-page-grid {
+    grid-template-columns: 0.4fr 0.6fr;
+    gap: var(--space-12);
+  }
+}

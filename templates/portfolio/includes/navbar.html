@@ -1,0 +1,56 @@
+<header class="site-header" id="siteHeader">
+  <div class="container navbar">
+    <a href="{% url 'home' %}" class="navbar__brand" aria-label="Homepage">
+      <span class="navbar__monogram" aria-hidden="true">
+        {% if profile and profile.name %}{{ profile.name|slice:":2"|upper }}{% else %}SE{% endif %}
+      </span>
+      <span>{% if profile and profile.name %}{{ profile.name }}{% else %}Portfolio{% endif %}</span>
+    </a>
+
+    <button
+      type="button"
+      class="navbar__toggle"
+      id="navToggle"
+      aria-expanded="false"
+      aria-controls="navMenu"
+      aria-label="Toggle navigation menu"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <nav class="navbar__menu" id="navMenu" aria-label="Primary Navigation">
+      <ul class="navbar__links">
+        <li><a href="{% url 'home' %}" class="navbar__link">Home</a></li>
+        <li><a href="{% url 'home' %}#about" class="navbar__link">About</a></li>
+        <li><a href="{% url 'home' %}#skills" class="navbar__link">Skills</a></li>
+        <li><a href="{% url 'projects' %}" class="navbar__link">Projects</a></li>
+        <li><a href="{% url 'home' %}#education" class="navbar__link">Education</a></li>
+        <li><a href="{% url 'home' %}#contact" class="navbar__link">Contact</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+        </button>
+
+        {% if profile and profile.resume %}
+        <a href="{{ profile.resume.url }}" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer" download>
+          <span>Resume</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
+        {% endif %}
+      </div>
+    </nav>
+  </div>
+</header>

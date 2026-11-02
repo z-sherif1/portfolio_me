@@ -1,0 +1,140 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}{{ project.title }} — Case Study | {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}{% endblock %}
+{% block meta_description %}{{ project.short_description }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/project-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="case-study-header">
+  <div class="container">
+    <a href="{% url 'projects' %}" class="breadcrumb-back">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Back to Projects Archive</span>
+    </a>
+
+    <div class="case-study-header__grid">
+      <div>
+        {% if project.featured %}
+        <span class="badge-featured" style="margin-bottom: var(--space-3);">Featured Project</span>
+        {% endif %}
+        <h1 class="display-title" style="margin-bottom: var(--space-4);">{{ project.title }}</h1>
+        {% if project.short_description %}
+        <p class="lead-text">{{ project.short_description }}</p>
+        {% endif %}
+      </div>
+
+      <div class="case-study-actions">
+        {% if project.live_demo_url %}
+        <a href="{{ project.live_demo_url }}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+          <span>Launch Live Demo</span>
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+        {% endif %}
+
+        {% if project.github_url %}
+        <a href="{{ project.github_url }}" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
+          <span>View Source on GitHub</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if project.thumbnail %}
+    <figure class="case-study-cover">
+      <img src="{{ project.thumbnail.url }}" alt="{{ project.title }} main interface screenshot">
+    </figure>
+    {% endif %}
+  </div>
+</header>
+
+<section class="section">
+  <div class="container case-study-body">
+    <aside class="case-study-specs" aria-label="Project specifications">
+      {% if project.technologies %}
+      <div class="spec-block">
+        <h2 class="spec-block__label">Technologies Used</h2>
+        <div class="tag-list" data-tech-raw="{{ project.technologies }}">
+          <span class="tech-tag">{{ project.technologies }}</span>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if project.created_date or project.created_at %}
+      <div class="spec-block">
+        <h2 class="spec-block__label">Date Published</h2>
+        <p class="mono-meta" style="color: var(--text-primary);">
+          {{ project.created_date|default:project.created_at|date:"F Y" }}
+        </p>
+      </div>
+      {% endif %}
+
+      {% if project.github_url or project.live_demo_url %}
+      <div class="spec-block">
+        <h2 class="spec-block__label">Project Links</h2>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          {% if project.github_url %}
+          <a href="{{ project.github_url }}" class="link-arrow" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          {% endif %}
+          {% if project.live_demo_url %}
+          <a href="{{ project.live_demo_url }}" class="link-arrow" target="_blank" rel="noopener noreferrer">Live Deployment</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </aside>
+
+    <div>
+      <span class="eyebrow">Project Overview</span>
+      <h2 class="subsection-title" style="margin-top: var(--space-2); margin-bottom: var(--space-5);">
+        Architecture &amp; implementation details
+      </h2>
+      <div class="prose">
+        {{ project.description|default:project.short_description|linebreaks }}
+      </div>
+
+      {% with gallery=project.images.all %}
+      {% if gallery %}
+      <div style="margin-top: var(--space-12); padding-top: var(--space-10); border-top: 1px solid var(--border-subtle);">
+        <span class="eyebrow">Visual Walkthrough</span>
+        <h3 class="subsection-title" style="margin-top: var(--space-2);">Project Screenshots &amp; Diagrams</h3>
+
+        <div class="gallery-grid" id="projectGallery">
+          {% for item in gallery %}
+            {% if item.image %}
+            <figure class="gallery-item" tabindex="0" role="button" data-full-src="{{ item.image.url }}" data-caption="{{ item.caption|default:project.title }}">
+              <img src="{{ item.image.url }}" alt="{{ item.caption|default:project.title }}" loading="lazy">
+              {% if item.caption %}
+              <figcaption class="gallery-item__caption">{{ item.caption }}</figcaption>
+              {% endif %}
+            </figure>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% endwith %}
+    </div>
+  </div>
+</section>
+
+<!-- Accessible Lightbox Modal -->
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <button type="button" class="lightbox__close" id="lightboxCloseBtn">ESC // Close</button>
+  <img src="" alt="" class="lightbox__img" id="lightboxImg">
+  <p class="lightbox__caption" id="lightboxCaption"></p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'js/pages/project-detail.js' %}"></script>
+{% endblock %}

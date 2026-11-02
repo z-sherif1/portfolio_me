@@ -1,0 +1,79 @@
+
+{% if skill_categories or skills %}
+<section id="skills" class="section section--subtle">
+  <div class="container">
+    <div class="section-header section-header--split reveal">
+      <div>
+        <span class="eyebrow">02 // Technical Stack</span>
+        <h2 class="section-title" style="margin-top: var(--space-3);">
+          Languages, frameworks &amp; engineering tools.
+        </h2>
+      </div>
+
+      <p class="lead-text">
+        Organized by core technical discipline based on coursework,
+        personal software builds, and development tooling.
+      </p>
+    </div>
+
+    {% if skill_categories %}
+    <div class="skills-grid">
+      {% for category in skill_categories %}
+      {% with category_skills=category.skills.all %}
+      {% if category_skills %}
+      <article class="skill-group reveal">
+        <header class="skill-group__header">
+          <h3 class="skill-group__title">{{ category.name }}</h3>
+
+          <span class="mono-meta">
+            {{ category_skills|length }}
+            {% if category_skills|length == 1 %}skill{% else %}skills{% endif %}
+          </span>
+        </header>
+
+        <ul class="skill-items">
+          {% for skill in category_skills %}
+          <li class="skill-item">
+            <div class="skill-item__top">
+              <span class="skill-item__name">{{ skill.name }}</span>
+
+              {% if skill.proficiency %}
+              <span class="skill-item__level">
+                {{ skill.proficiency }}%
+              </span>
+              {% endif %}
+            </div>
+
+            {% if skill.proficiency %}
+            <div class="skill-bar" aria-hidden="true">
+              <div
+                class="skill-bar__fill"
+                style="width: {{ skill.proficiency }}%;"
+              ></div>
+            </div>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endif %}
+      {% endwith %}
+      {% endfor %}
+    </div>
+
+    {% elif skills %}
+    <div class="skill-group reveal">
+      <ul class="skill-items">
+        {% for skill in skills %}
+        <li class="skill-item">
+          <div class="skill-item__top">
+            <span class="skill-item__name">{{ skill.name }}</span>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,44 @@
+{% if educations %}
+<section id="education" class="section section--subtle">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">04 // Academic Timeline</span>
+      <h2 class="section-title" style="margin-top: var(--space-3);">
+        Education &amp; coursework.
+      </h2>
+    </div>
+
+    <div class="timeline">
+      {% for edu in educations %}
+      <article class="timeline-item reveal">
+        <div class="timeline-item__period">
+          <span>{{ edu.start_date|date:"M Y" }}</span>
+          <span> — </span>
+          <span>
+            {% if edu.currently_studying %}
+              Present
+            {% elif edu.end_date %}
+              {{ edu.end_date|date:"M Y" }}
+            {% else %}
+              Present
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="timeline-item__content">
+          <h3 class="timeline-item__role">
+            {{ edu.degree }}{% if edu.field_of_study %} in {{ edu.field_of_study }}{% endif %}
+          </h3>
+          <p class="timeline-item__org">{{ edu.institution }}</p>
+          {% if edu.description %}
+          <div class="prose">
+            {{ edu.description|linebreaks }}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,56 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand__title">
+          {% if profile and profile.name %}{{ profile.name }}{% else %}Software Engineering Portfolio{% endif %}
+        </p>
+        {% if profile and profile.professional_title or profile.title %}
+        <p class="mono-meta" style="color: #8CA8FF; margin-bottom: var(--space-3);">
+          {{ profile.professional_title|default:profile.title }}
+        </p>
+        {% endif %}
+        {% if profile and profile.tagline %}
+        <p class="footer-brand__tagline">{{ profile.tagline }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Navigation</h2>
+        <ul class="footer-links">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'home' %}#about">About</a></li>
+          <li><a href="{% url 'home' %}#skills">Technical Skills</a></li>
+          <li><a href="{% url 'projects' %}">Projects Archive</a></li>
+          <li><a href="{% url 'home' %}#education">Education</a></li>
+          <li><a href="{% url 'home' %}#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Connect</h2>
+        <ul class="footer-links">
+          {% if profile and profile.email %}
+          <li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+          {% endif %}
+          {% if profile and profile.github_url %}
+          <li><a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+          {% endif %}
+          {% if profile and profile.linkedin_url %}
+          <li><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+          {% endif %}
+          {% if profile and profile.website_url %}
+          <li><a href="{{ profile.website_url }}" target="_blank" rel="noopener noreferrer">Personal Website</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {% now "Y" %} {% if profile and profile.name %}{{ profile.name }}{% else %}Portfolio{% endif %}. All rights reserved.</span>
+      {% if profile and profile.location %}
+      <span>Based in {{ profile.location }}</span>
+      {% endif %}
+    </div>
+  </div>
+</footer>

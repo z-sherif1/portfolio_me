@@ -1,0 +1,42 @@
+{% if experiences %}
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">05 // Experience</span>
+      <h2 class="section-title" style="margin-top: var(--space-3);">
+        Professional &amp; technical experience.
+      </h2>
+    </div>
+
+    <div class="timeline">
+      {% for exp in experiences %}
+      <article class="timeline-item reveal">
+        <div class="timeline-item__period">
+          <span>{{ exp.start_date|date:"M Y" }}</span>
+          <span> — </span>
+          <span>
+            {% if exp.currently_working %}
+              Present
+            {% elif exp.end_date %}
+              {{ exp.end_date|date:"M Y" }}
+            {% else %}
+              Present
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="timeline-item__content">
+          <h3 class="timeline-item__role">{{ exp.position }}</h3>
+          <p class="timeline-item__org">{{ exp.company }}</p>
+          {% if exp.description %}
+          <div class="prose">
+            {{ exp.description|linebreaks }}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

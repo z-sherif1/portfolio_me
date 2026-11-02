@@ -1,0 +1,45 @@
+{% if certificates %}
+<section id="certificates" class="section section--subtle">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">06 // Credentials</span>
+      <h2 class="section-title" style="margin-top: var(--space-3);">
+        Certifications &amp; verified training.
+      </h2>
+    </div>
+
+    <div class="certificates-grid">
+      {% for cert in certificates %}
+      <article class="certificate-card reveal">
+        <div>
+          <p class="mono-meta" style="margin-bottom: var(--space-2);">
+            {{ cert.issuer }}{% if cert.issue_date %} &bull; {{ cert.issue_date|date:"M Y" }}{% endif %}
+          </p>
+          <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">
+            {{ cert.name }}
+          </h3>
+        </div>
+
+        <div style="display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap;">
+          {% if cert.credential_url %}
+          <a href="{{ cert.credential_url }}" class="link-arrow" target="_blank" rel="noopener noreferrer">
+            <span>Verify Credential</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          {% endif %}
+          {% if cert.certificate_file %}
+          <a href="{{ cert.certificate_file.url }}" class="project-card__icon-link" target="_blank" rel="noopener noreferrer">
+            <span>View Certificate PDF</span>
+          </a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

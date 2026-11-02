@@ -1,0 +1,61 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}Contact — {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="contact-page-hero">
+  <div class="container">
+    <span class="eyebrow">Direct Contact</span>
+    <h1 class="display-title" style="margin-top: var(--space-3); margin-bottom: var(--space-4);">
+      Start a conversation.
+    </h1>
+    <p class="lead-text">
+      Whether you are recruiting for a software engineering internship or want to discuss a project, I respond promptly to all messages.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-page-grid">
+    <div>
+      <h2 class="subsection-title" style="margin-bottom: var(--space-4);">Contact Details</h2>
+      <dl class="about-meta-list">
+        {% if profile and profile.email %}
+        <div class="about-meta-item">
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ profile.email }}" class="link-arrow">{{ profile.email }}</a></dd>
+        </div>
+        {% endif %}
+        {% if profile and profile.location %}
+        <div class="about-meta-item">
+          <dt>Location</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        {% endif %}
+        {% if profile and profile.github_url %}
+        <div class="about-meta-item">
+          <dt>GitHub</dt>
+          <dd><a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="link-arrow">GitHub Profile</a></dd>
+        </div>
+        {% endif %}
+        {% if profile and profile.linkedin_url %}
+        <div class="about-meta-item">
+          <dt>LinkedIn</dt>
+          <dd><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="link-arrow">LinkedIn Profile</a></dd>
+        </div>
+        {% endif %}
+      </dl>
+    </div>
+
+    <div class="contact-card-panel">
+      {% include "portfolio/includes/contact_form.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
